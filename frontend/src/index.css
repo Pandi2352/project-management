@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Sora:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+  --font-display: var(--font-sans, 'Outfit', sans-serif);
+  
+  /* Dynamic custom theme variables mapping to CSS custom properties.
+     Fallbacks keep `primary` utilities working even before applyTheme() runs
+     (e.g. on public pages like /login that aren't wrapped in BaseLayout). */
+  --color-primary: var(--theme-primary, #6366f1);
+  --color-primary-light: var(--theme-primary-light, #ede9fe);
+  --color-primary-dark: var(--theme-primary-dark, #4f46e5);
+  --color-primary-glow: var(--theme-primary-glow, rgba(99, 102, 241, 0.15));
+}
+
+/* Default theme variables so primary colors render app-wide before (and
+   regardless of) applyTheme(). applyTheme overrides these on :root at runtime. */
+:root {
+  --theme-primary: #6366f1;
+  --theme-primary-light: #ede9fe;
+  --theme-primary-dark: #4f46e5;
+  --theme-primary-glow: rgba(99, 102, 241, 0.15);
+}
+
+/* Global font-family fallback */
+body {
+  font-family: var(--font-sans);
+  background-color: #fafafa;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar Styles (Globally applied to all scrollable elements) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(203, 213, 225, 0.4) transparent;
+}
+
+/* Chrome, Edge, Safari, and Opera */
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(203, 213, 225, 0.4); /* translucent slate-300 */
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary, #6366f1);
+}
+
+/* Smooth background and text color transitions for theme switches */
+.theme-transition {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
+}
+
+/* Remove default browser focus outlines globally — custom focus styles used instead */
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+[tabindex]:focus,
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none;
+}
+
+/* Toast slide-in animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
